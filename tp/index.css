@@ -1,0 +1,51 @@
+* {
+  margin: 0%;
+  box-sizing: border-box;
+}
+.Search {
+  width: 100%;
+  border: none;
+  outline: none;
+  box-sizing: border-box;
+  
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  border: 1px solid black;
+  padding: 8px;
+  text-align: center;
+}
+.secciones {
+  padding: 0px 160px 0px 0px;
+}
+.encabezado {
+  background-color: rgba(176, 176, 176, 0.256);
+}
+.Quoting {
+  background-color: skyblue;
+  border-color: aqua;
+  color: aqua;
+  border: solid;
+  width: 70px;
+}
+.Active-Booking {
+  background-color: rgb(118, 187, 106);
+  color: rgb(143, 246, 143);
+  border: solid;
+  width: 70px;
+}
+.Traveled {
+  background-color: rgb(217, 217, 217);
+  color: gray;
+  width: 70px;
+}
+div .Quoting,
+.Active-Booking,
+.Traveled {
+  display: flex;
+  justify-content: center;
+}
