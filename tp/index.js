@@ -1,4 +1,4 @@
-const trip = [
+const trips = [
   {
     tripName: "New Trip",
     clientName: "-",
@@ -72,10 +72,10 @@ const trip = [
 ];
 const tbody = document.querySelector("tbody");
 
-function renderTable(trip) {
+function renderTable() {
   tbody.innerHTML = "";
 
-  trip.forEach((trip) => {
+  trips.forEach((trip, index) => {
     const row = document.createElement("tr");
     row.innerHTML = `
       <td>${trip.tripName}</td>
@@ -83,10 +83,43 @@ function renderTable(trip) {
       <td>${trip.travelDates}</td>
       <td>$${trip.totalAmount}</td>
       <td>${trip.status}</td>
-      <td>📝 ❌</td>
+      <td>📝 <button class="delete-btn" data-index="${index}">❌</button></td>
     `;
     tbody.appendChild(row);
   });
 }
 
-renderTable(trip);
+renderTable();
+
+const addTripButton = document.getElementById("Add-Trip");
+addTripButton.addEventListener("click", function(){
+  const newTrip = {
+    tripName: "New Custom Trip",
+    clientName: "johny",
+    travelDates: "Aug 1, 2025 - Aug 15, 2025",
+    totalAmount: 2500,
+    status: "Quoting",
+  };
+  trips.push(newTrip);
+  renderTable();
+})
+renderTable(trips)
+
+const deleteBtns = document.querySelectorAll(".delete-btn");
+
+  tbody.addEventListener("click", (e) => {
+      const btn = e.target.closest(".delete-btn");
+      if(!btn) return
+      const index = Number(btn.dataset.index);
+      if (Number.isNaN(index)) return;
+      trips.splice(index, 1);
+      renderTable(); 
+    });
+  ;
+  renderTable()
+
+
+
+
+
+

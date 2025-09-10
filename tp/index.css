@@ -3,11 +3,10 @@
   box-sizing: border-box;
 }
 .Search {
-  width: 100%;
+  width: 60%;
   border: none;
   outline: none;
   box-sizing: border-box;
-  
 }
 table {
   width: 100%;
@@ -48,4 +47,9 @@ div .Quoting,
 .Traveled {
   display: flex;
   justify-content: center;
+}
+.add-trip-btn{
+  display: flex;
+  justify-content: end;
+  max-width: 95%;
 }
